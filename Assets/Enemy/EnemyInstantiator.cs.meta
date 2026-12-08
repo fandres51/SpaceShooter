@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 27ba38d0c78b9431692dddd2b152ce40
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - enemyPrefab: {instanceID: 0}
+  - TopLeft: {instanceID: 0}
+  - BottomRight: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
