@@ -1,4 +1,7 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class GameManager : MonoBehaviour
@@ -10,9 +13,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] TMP_Text killsText;
     [SerializeField] TMP_Text timeText;
 
+    [Header("Restart")]
+    [SerializeField] InputActionReference move;
+    [SerializeField] InputActionReference shot;
+    [SerializeField] float restartDelay = 1f;
+
     int enemiesKilled;
     float startTime;
     bool isGameOver;
+    bool listeningForRestart;
 
     void Awake()
     {
@@ -24,6 +33,11 @@ public class GameManager : MonoBehaviour
     {
         startTime = Time.time;
         gameOverPanel.SetActive(false);
+    }
+
+    void OnDisable()
+    {
+        StopListeningForRestart();
     }
 
     public void AddKill()
@@ -44,6 +58,34 @@ public class GameManager : MonoBehaviour
         timeText.text = $"Tiempo: {minutes:00}:{seconds:00}";
 
         gameOverPanel.SetActive(true);
-        Time.timeScale = 0f; // congela enemigos, disparos y el spawner
+        Time.timeScale = 0f;
+
+        StartCoroutine(EnableRestartAfterDelay());
+    }
+
+    IEnumerator EnableRestartAfterDelay()
+    {
+        // Realtime: sigue contando aunque timeScale sea 0
+        yield return new WaitForSecondsRealtime(restartDelay);
+
+        move.action.Enable();
+        shot.action.Enable();
+        move.action.performed += OnRestartInput;
+        shot.action.started += OnRestartInput;
+        listeningForRestart = true;
+    }
+
+    void StopListeningForRestart()
+    {
+        if (!listeningForRestart) return;
+        listeningForRestart = false;
+        move.action.performed -= OnRestartInput;
+        shot.action.started -= OnRestartInput;
+    }
+
+    void OnRestartInput(InputAction.CallbackContext ctx)
+    {
+        StopListeningForRestart();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
