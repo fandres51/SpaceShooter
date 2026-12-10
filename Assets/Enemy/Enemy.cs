@@ -19,7 +19,12 @@ public class Enemy : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
+{
+    if (collision.TryGetComponent<Shot>(out _))
     {
+        GameManager.Instance.AddKill();
+        Destroy(collision.gameObject); // el disparo desaparece al impactar
         Destroy(gameObject);
     }
+}
 }
