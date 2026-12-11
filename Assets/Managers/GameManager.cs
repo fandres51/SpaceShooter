@@ -23,6 +23,22 @@ public class GameManager : MonoBehaviour
     [SerializeField] Transform leftLimit;
     [SerializeField] Transform rightLimit;
 
+    [Header("Difficulty")]
+    [SerializeField] float timeToMaxDifficulty = 120f;
+    [SerializeField] AnimationCurve difficultyCurve = AnimationCurve.Linear(0, 0, 1, 1);
+    [SerializeField] float maxSpeedMultiplier = 2f;
+
+    public float Difficulty
+    {
+        get
+        {
+            float progress = Mathf.Clamp01((Time.time - startTime) / timeToMaxDifficulty);
+            return difficultyCurve.Evaluate(progress);
+        }
+    }
+
+    public float SpeedMultiplier => Mathf.Lerp(1f, maxSpeedMultiplier, Difficulty);
+
     public float BottomLimitY => bottomLimit.position.y;
     public float LeftLimitX => leftLimit.position.x;
     public float RightLimitX => rightLimit.position.x;

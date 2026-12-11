@@ -16,7 +16,8 @@ public class HorizontalEnemy : MonoBehaviour
 
     void Start()
     {
-        // Empieza moviéndose hacia un lado al azar
+        speed *= GameManager.Instance.SpeedMultiplier;
+
         direction = Random.value < 0.5f ? -1f : 1f;
         StartCoroutine(FireCoroutine());
     }

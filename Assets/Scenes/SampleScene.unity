@@ -215,8 +215,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 466, y: -94.805}
-  m_SizeDelta: {x: 723.016, y: 58.078}
+  m_AnchoredPosition: {x: 425.581, y: -94.80498}
+  m_SizeDelta: {x: 642.178, y: 58.078}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &333609993
 MonoBehaviour:
@@ -304,7 +304,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -0.000015607766, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -772,7 +772,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -333, y: -94.805}
+  m_AnchoredPosition: {x: -340, y: -94.805}
   m_SizeDelta: {x: 785.726, y: 58.078}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &862382522
@@ -861,7 +861,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -72.23761, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -970,7 +970,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1000
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8957324059118975939, guid: 8db9ed3f831624840af41670f26a477b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1186,7 +1186,8 @@ MonoBehaviour:
   enemyPrefab: {fileID: 8857863637318759772, guid: 8747fa62d4689426cbcf084439ca9c36, type: 3}
   TopLeft: {fileID: 1193408298}
   BottomRight: {fileID: 745167903}
-  time: 3
+  startInterval: 3
+  minInterval: 1
 --- !u!4 &1392079150
 Transform:
   m_ObjectHideFlags: 0
@@ -1344,6 +1345,32 @@ MonoBehaviour:
   bottomLimit: {fileID: 1659410836}
   leftLimit: {fileID: 1632591574}
   rightLimit: {fileID: 1531596130}
+  timeToMaxDifficulty: 120
+  difficultyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  maxSpeedMultiplier: 2
 --- !u!4 &1516860543
 Transform:
   m_ObjectHideFlags: 0
@@ -1422,7 +1449,8 @@ MonoBehaviour:
   enemyPrefab: {fileID: 8857863637318759772, guid: f1cb8beccf1794919b49f3a4d449ef55, type: 3}
   TopLeft: {fileID: 123520542}
   BottomRight: {fileID: 63248569}
-  time: 6
+  startInterval: 4
+  minInterval: 0.8
 --- !u!4 &1613000032
 Transform:
   m_ObjectHideFlags: 0
@@ -1607,7 +1635,7 @@ Transform:
   m_GameObject: {fileID: 2108541257}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0045149326, y: -0.0284, z: 0}
+  m_LocalPosition: {x: -0.0045149326, y: -3.93, z: 0}
   m_LocalScale: {x: 0.9114178, y: 0.9114178, z: 0.9114178}
   m_ConstrainProportionsScale: 0
   m_Children:
