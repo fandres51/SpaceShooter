@@ -18,6 +18,15 @@ public class GameManager : MonoBehaviour
     [SerializeField] InputActionReference shot;
     [SerializeField] float restartDelay = 1f;
 
+    [Header("Limits")]
+    [SerializeField] Transform bottomLimit;
+    [SerializeField] Transform leftLimit;
+    [SerializeField] Transform rightLimit;
+
+    public float BottomLimitY => bottomLimit.position.y;
+    public float LeftLimitX => leftLimit.position.x;
+    public float RightLimitX => rightLimit.position.x;
+
     int enemiesKilled;
     float startTime;
     bool isGameOver;

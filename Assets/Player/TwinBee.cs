@@ -48,13 +48,13 @@ public class TwinBee : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent<Enemy>(out _))
+        if (collision.CompareTag("Enemy") || collision.CompareTag("EnemyBullet"))
         {
             GameManager.Instance.GameOver();
-            gameObject.SetActive(false); // oculta la nave; OnDisable ya desactiva los inputs
+            gameObject.SetActive(false);
         }
     }
-    
+
     void OnDisable()
     {
         move.action.Disable();
